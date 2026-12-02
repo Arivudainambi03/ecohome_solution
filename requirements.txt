@@ -1,0 +1,22 @@
+# Tested with Python 3.11 (requires Python >= 3.11).
+# Agent, tools and RAG
+chromadb==1.1.0
+langchain==0.3.27
+langchain-chroma==0.2.6
+langchain-community==0.3.29
+langchain-core==0.3.76
+langchain-openai==0.3.33
+langchain-text-splitters==0.3.11
+langgraph==0.6.7
+langgraph-prebuilt==0.6.4
+openai==1.109.1
+python-dotenv==1.1.1
+sqlalchemy==2.0.43
+
+# Local embeddings (ONNX all-MiniLM-L6-v2 via chromadb)
+numpy==2.4.6
+onnxruntime==1.32.0
+tokenizers==0.23.3
+
+# Notebooks
+ipykernel==6.29.5
