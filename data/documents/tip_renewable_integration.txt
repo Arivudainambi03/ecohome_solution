@@ -1,0 +1,21 @@
+Renewable Energy Integration
+
+Solar generation varies with location, season, shading, weather, system
+orientation, and equipment. Use an actual forecast or the household's measured
+production rather than assuming a fixed amount of generation.
+
+- Compare expected solar production with household consumption to identify
+  periods when generation may exceed current demand.
+- When practical, schedule flexible loads such as laundry, dishwashing, or EV
+  charging during likely surplus solar periods.
+- Consider the household's export compensation and time-of-use tariff before
+  shifting loads. Using solar immediately is not always the cheapest choice.
+- Account for charging duration, device power, and other household loads;
+  running several large devices together may exceed available solar output.
+- Use historical solar generation and consumption data to review whether
+  schedules improve self-consumption or reduce the electricity bill.
+- If generation is unexpectedly low, check monitoring data and consult a
+  qualified installer rather than attempting electrical repairs.
+
+Source: U.S. Department of Energy, Solar Energy Resources for Consumers
+https://www.energy.gov/cmei/systems/solar-energy-resources-consumers

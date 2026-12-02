@@ -1,0 +1,24 @@
+Smart Home Automation Tips
+
+Automation can shift flexible electricity use and reduce standby consumption,
+but schedules should be based on the household's actual utility tariff and
+device requirements.
+
+- Use delayed-start features for appliances when appropriate, and set a finish
+  time that meets the household's needs.
+- Schedule EV charging for lower-cost periods or when surplus solar is
+  available, while allowing enough time to reach the required charge.
+- Use occupancy sensors or timers for suitable lighting, and review schedules
+  periodically to avoid unnecessary operation.
+- Use smart power strips for compatible entertainment and office equipment to
+  reduce standby power. Do not disconnect medical, safety, network, or other
+  equipment that needs continuous power.
+- Automate thermostat schedules, but provide a manual override and avoid
+  settings that compromise comfort, humidity control, or equipment operation.
+- Use the device's rated load and manufacturer instructions when choosing
+  smart plugs. Avoid switching high-power equipment with an unsuitable plug.
+- Compare energy use before and after a schedule change, accounting for
+  weather and occupancy differences. Savings are not guaranteed.
+
+Source: U.S. Department of Energy, Energy Saver
+https://www.energy.gov/energysaver/energy-saver

@@ -1,0 +1,24 @@
+HVAC Optimization Strategies
+
+Heating and cooling recommendations should account for comfort, humidity,
+occupancy, equipment type, and local weather. Avoid claiming a single
+temperature is best for every household.
+
+- Use a programmable thermostat to adjust settings when occupants are away
+  or asleep, and restore a comfortable setting before they return.
+- In summer, a higher cooling setpoint can reduce cooling demand; in winter,
+  a lower heating setpoint can reduce heating demand. Change settings gradually
+  and respect household comfort and equipment requirements.
+- Heat pumps may need a heat-pump-specific thermostat and different setback
+  settings. Follow the manufacturer's guidance to avoid unnecessary auxiliary
+  heating.
+- Inspect filters regularly and replace them according to the equipment
+  manufacturer's instructions. Keep supply and return vents unobstructed.
+- Seal air leaks and have a qualified technician inspect ductwork and equipment
+  when maintenance is needed.
+- If electricity prices vary, consider pre-cooling or pre-heating before peak
+  periods only when it is compatible with comfort and the equipment. Compare
+  actual consumption and prices to verify whether it saves money.
+
+Source: U.S. Department of Energy, Programmable Thermostats
+https://www.energy.gov/energysaver/programmable-thermostats

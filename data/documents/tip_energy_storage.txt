@@ -1,0 +1,21 @@
+Energy Storage Optimization
+
+Home batteries can store electricity for later use, but charging and
+discharging incur losses. Actual savings depend on the battery's capacity,
+efficiency, operating limits, tariff, solar export compensation, and usage.
+
+- Where permitted and economically beneficial, charge from surplus solar or
+  during lower-cost periods and discharge during higher-cost periods.
+- Keep an appropriate backup reserve for outages according to household needs,
+  manufacturer instructions, and the system's backup capability.
+- Check usable capacity in kWh and maximum power in kW. A battery with enough
+  stored energy may still be unable to supply all devices simultaneously.
+- Include round-trip losses and any applicable grid charges or export credits
+  when comparing charging and discharging costs.
+- Estimate payback using installed cost, maintenance, expected savings, and
+  battery life. State assumptions; do not guarantee a return.
+- Follow manufacturer guidance for operation and maintenance. Installation,
+  inspection, and electrical repairs should be handled by qualified professionals.
+
+Source: U.S. Department of Energy, Solar Energy and Storage Basics
+https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics

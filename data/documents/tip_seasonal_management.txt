@@ -1,0 +1,24 @@
+Seasonal Energy Management
+
+Energy needs change with outdoor temperature, daylight, and occupancy. Compare
+similar weather and occupancy periods when evaluating seasonal savings.
+
+Summer:
+- Use blinds, shades, or awnings to reduce unwanted sunlight and cooling load.
+- Set cooling schedules around occupancy while maintaining comfort and
+  appropriate indoor humidity.
+- Use fans when rooms are occupied; fans cool people rather than the room.
+
+Winter:
+- Inspect weatherstripping and seal suitable gaps around doors and windows.
+- Use heating schedules appropriate for the equipment, household, and climate.
+- Keep heating vents clear and maintain equipment according to its instructions.
+
+Year-round:
+- Review electricity rates and program flexible loads for suitable periods.
+- Check filters and inspect equipment before heavy heating or cooling seasons.
+- Compare monthly energy use with weather, rate, and occupancy changes before
+  attributing a difference to a particular action.
+
+Source: U.S. Department of Energy, Energy Saver
+https://www.energy.gov/energysaver/energy-saver
