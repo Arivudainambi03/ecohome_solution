@@ -11,41 +11,56 @@ savings calculator.
 
 ## Features
 
-- **Tool-using agent** â€“ a LangGraph ReAct-style loop (`agent â†’ tools â†’ agent`) that decides which tools to call.
-- **Historical analysis** â€“ queries past usage (EV, HVAC, appliances) and solar generation from SQLite.
-- **RAG knowledge base** â€“ energy tips retrieved from a local Chroma vector store with source citations.
-- **Local embeddings** â€“ `all-MiniLM-L6-v2` (ONNX) runs on your machine; no API key is needed for indexing or search.
-- **Savings calculator** â€“ cost, energy, optional payback/ROI and emissions estimates with input validation.
-- **Bring your own LLM** â€“ works with the OpenAI API or any OpenAI-compatible endpoint.
-- **Evaluation notebook** â€“ runs 10 scenarios and scores tool usage and responses.
+- **Tool-using agent** – a LangGraph ReAct-style loop (`agent → tools → agent`) that decides which tools to call.
+- **Historical analysis** – queries past usage (EV, HVAC, appliances) and solar generation from SQLite.
+- **RAG knowledge base** – energy tips retrieved from a local Chroma vector store with source citations.
+- **Local embeddings** – `all-MiniLM-L6-v2` (ONNX) runs on your machine; no API key is needed for indexing or search.
+- **Savings calculator** – cost, energy, optional payback/ROI and emissions estimates with input validation.
+- **Bring your own LLM** – works with the OpenAI API or any OpenAI-compatible endpoint.
+- **Evaluation notebook** – runs 10 scenarios and scores tool usage and responses.
 
 > Weather and pricing tools return **fixed illustrative examples**, not real
 > forecasts or utility tariffs. Sample data is synthetic.
 
 ## Project Structure
 
-```
+```text
 ecohome_solution/
-â”œâ”€â”€ agent.py                    # LangGraph Energy Advisor agent
-â”œâ”€â”€ api.py                      # Chat model client (OpenAI / OpenAI-compatible)
-â”œâ”€â”€ tools.py                    # Agent tools: weather, pricing, DB queries, RAG search, savings
-â”œâ”€â”€ rag.py                      # Document loading, chunking and vector store sync
-â”œâ”€â”€ local_embeddings.py         # Local ONNX MiniLM embeddings for LangChain
-â”œâ”€â”€ models/
-â”‚   â””â”€â”€ energy.py               # SQLAlchemy models and DatabaseManager
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ documents/              # Knowledge-base tips (*.txt)
-â”œâ”€â”€ scripts/
-â”‚   â”œâ”€â”€ setup.ps1 / setup.sh    # One-step local installation
-â”‚   â”œâ”€â”€ create_database.py      # Create and populate the sample SQLite database
-â”‚   â”œâ”€â”€ build_vectorstore.py    # Build/refresh the local vector store
-â”‚   â””â”€â”€ add_document.py         # Add a new tip document and re-index
-â”œâ”€â”€ tests/                      # Unit tests (no network or API key required)
-â”œâ”€â”€ 01_db_setup.ipynb           # Database setup walkthrough
-â”œâ”€â”€ 02_rag_setup.ipynb          # RAG pipeline walkthrough
-â”œâ”€â”€ 03_run_and_evaluate.ipynb   # Run and evaluate the agent
-â”œâ”€â”€ .env.example                # Configuration template
-â””â”€â”€ requirements.txt
+├── agent.py                       # LangGraph Energy Advisor agent
+├── api.py                         # Chat model client (OpenAI / OpenAI-compatible)
+├── tools.py                       # Agent tools: weather, pricing, DB queries, RAG search, savings
+├── rag.py                         # Document loading, chunking and vector store sync
+├── local_embeddings.py            # Local ONNX MiniLM embeddings for LangChain
+│
+├── models/
+│   ├── __init__.py
+│   └── energy.py                  # SQLAlchemy models and DatabaseManager
+│
+├── data/
+│   └── documents/                 # Knowledge-base tips (*.txt)
+│
+├── scripts/
+│   ├── setup.ps1                  # One-step local setup (Windows)
+│   ├── setup.sh                   # One-step local setup (macOS / Linux)
+│   ├── create_database.py         # Create and populate the sample SQLite database
+│   ├── build_vectorstore.py       # Build / refresh the local vector store
+│   └── add_document.py            # Add a new tip document and re-index
+│
+├── tests/                         # Unit tests (no network or API key required)
+│   ├── test_api.py
+│   ├── test_local_embeddings.py
+│   ├── test_project.py
+│   ├── test_rag.py
+│   ├── test_scripts.py
+│   └── test_weather_pricing.py
+│
+├── 01_db_setup.ipynb              # Database setup walkthrough
+├── 02_rag_setup.ipynb             # RAG pipeline walkthrough
+├── 03_run_and_evaluate.ipynb      # Run and evaluate the agent
+│
+├── .env.example                   # Configuration template (copy to .env)
+├── requirements.txt               # Pinned Python dependencies
+└── README.md
 ```
 
 `data/energy_data.db` and `data/vectorstore/` are generated locally and are not
@@ -114,9 +129,9 @@ Edit `.env` (never commit it):
 
 Run the notebooks from the project root, in order:
 
-1. `01_db_setup.ipynb` â€“ create and explore the database (skip if you used the scripts)
-2. `02_rag_setup.ipynb` â€“ build and test the knowledge base
-3. `03_run_and_evaluate.ipynb` â€“ run and evaluate the agent
+1. `01_db_setup.ipynb` – create and explore the database (skip if you used the scripts)
+2. `02_rag_setup.ipynb` – build and test the knowledge base
+3. `03_run_and_evaluate.ipynb` – run and evaluate the agent
 
 Or from Python:
 
@@ -182,14 +197,14 @@ Without `--reset`, records are appended to existing data.
 | Table | Columns |
 |---|---|
 | `energy_usage` | `timestamp`, `consumption_kwh`, `device_type` (EV, HVAC, appliance), `device_name`, `cost_usd` |
-| `solar_generation` | `timestamp`, `generation_kwh`, `weather_condition`, `temperature_c`, `solar_irradiance` (W/mÂ²) |
+| `solar_generation` | `timestamp`, `generation_kwh`, `weather_condition`, `temperature_c`, `solar_irradiance` (W/m²) |
 
 ## Agent Tools
 
 | Tool | Purpose |
 |---|---|
-| `get_weather_forecast` | Synthetic hourly weather and solar irradiance (1â€“7 days) |
-| `get_electricity_prices` | Synthetic time-of-use rates (peak 16:00â€“21:00) |
+| `get_weather_forecast` | Synthetic hourly weather and solar irradiance (1–7 days) |
+| `get_electricity_prices` | Synthetic time-of-use rates (peak 16:00–21:00) |
 | `query_energy_usage` | Historical consumption for an inclusive date range, optional device filter |
 | `query_solar_generation` | Historical solar production for an inclusive date range |
 | `get_recent_energy_summary` | Usage and generation summary for the last N hours |
@@ -229,15 +244,15 @@ so they need no API key or network access.
 
 `03_run_and_evaluate.ipynb` runs 10 scenarios and reports:
 
-- **Tool usage** â€“ expected vs. used tools and tool errors
-- **Accuracy** â€“ only for explicitly checked facts (e.g. requested dates, calculator results)
-- **Relevance / completeness / usefulness** â€“ keyword heuristics
+- **Tool usage** – expected vs. used tools and tool errors
+- **Accuracy** – only for explicitly checked facts (e.g. requested dates, calculator results)
+- **Relevance / completeness / usefulness** – keyword heuristics
 
 These are screening aids; review advice, citations and calculations manually.
 
 ## Key Technologies
 
-LangChain Â· LangGraph Â· ChromaDB Â· ONNX Runtime Â· SQLAlchemy Â· SQLite Â· OpenAI-compatible chat API
+LangChain · LangGraph · ChromaDB · ONNX Runtime · SQLAlchemy · SQLite · OpenAI-compatible chat API
 
 ## Security
 
